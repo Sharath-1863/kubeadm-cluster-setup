@@ -382,21 +382,5 @@ aws ec2 stop-instances --instance-ids <master-id> <worker-id>
 aws ec2 start-instances --instance-ids <master-id> <worker-id>
 ```
 
-**Note:** Private IPs typically remain stable across stop/start within the same VPC, so the cluster configuration (which references the private IP) continues to work. Public IPs change on every restart unless an Elastic IP is attached — only relevant for SSH access, not internal cluster communication.
-
-Estimated cost: ~$15-20/month for 2x `t3.small` instances running continuously; near-zero when stopped (only EBS storage cost remains, ~$2/month).
 
 ---
-
-## What's Next
-
-- [ ] Untaint master node to allow scheduling pods there (useful with only 1 worker)
-- [ ] Install ArgoCD on this cluster
-- [ ] Deploy portfolio application via GitOps pipeline
-- [ ] Add a 2nd worker node for better pod distribution
-- [ ] Explore MetalLB for LoadBalancer support on bare-metal/EC2 setup
-
----
-
-*Built by Sharath Chandra C | Cloud & Infrastructure Engineer*
-*Cluster built manually on AWS EC2 using kubeadm — June 2026*
